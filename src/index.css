@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0f172a;
+    background-color: #f8f9fa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+    color: #0f172a;
+  }
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes victory-fade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes victory-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ring-expand {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tx) * 1.12), calc(var(--ty) + 42px), 0) rotate(calc(var(--rot) + 90deg)) scale(0.75);
+  }
+}
+
+@keyframes cell-celebrate {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+    background-color: #dbeafe;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-victory-fade {
+  animation: victory-fade 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-victory-pop {
+  animation: victory-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-ring-expand {
+  animation: ring-expand 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.animate-confetti-piece {
+  animation: confetti-burst 1450ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) both;
+}
+
+.animate-cell-celebrate {
+  animation: cell-celebrate 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--cell-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
